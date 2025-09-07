@@ -49,6 +49,22 @@ if submitted_feedback:
     else:
         st.error("❌ Please enter some feedback before submitting.")
 
+# Display submitted feedback messages
+st.header("View Submitted Feedback")
+conn = sqlite3.connect('database.db')
+c = conn.cursor()
+c.execute("SELECT id, message, created_at FROM feedback ORDER BY created_at DESC")
+feedbacks = c.fetchall()
+conn.close()
+
+if feedbacks:
+    for fb in feedbacks:
+        fid, message, created_at = fb
+        with st.expander(f"Feedback #{fid} (Submitted: {created_at})"):
+            st.write(message)
+else:
+    st.write("No feedback submitted yet.")
+
 # Ticket submission form
 st.header("Submit a Ticket/Query")
 with st.form("ticket_form"):
